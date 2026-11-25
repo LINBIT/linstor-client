@@ -1,0 +1,17 @@
+# Spec file fragment that "setup.py bdist_rpm" pastes as the %%install section
+# (install_script in setup.cfg).  rpm expands macros in it, also in comments.
+
+# setuptools adds --single-version-externally-managed to "setup.py install".
+# Not %%{__python}: bdist_rpm queries the spec without defining it, and on
+# RHEL 8 and later the undefined macro is an error.
+python3 setup.py install -O1 --root=$RPM_BUILD_ROOT --record=INSTALLED_FILES
+
+# The record lists only files.  Also let the package own the directories it
+# creates in site-packages (but not the shared site-packages/__pycache__), so
+# that rpm removes them when the package gets upgraded or erased.  Otherwise an
+# upgrade leaves the empty egg-info directory of the old version behind, and
+# importlib.metadata may find that one instead of the current one.
+for sitedir in $(sed -n 's|^\(.*/site-packages\)/.*|\1|p' INSTALLED_FILES | sort -u); do
+	(cd "$RPM_BUILD_ROOT$sitedir" && find . -mindepth 1 -type d ! -path ./__pycache__) |
+		sed "s|^\.|%%dir $sitedir|" >> INSTALLED_FILES
+done

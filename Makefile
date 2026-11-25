@@ -61,6 +61,8 @@ deb:
 	debuild -i -us -uc -b
 
 # it is up to you (or the buildenv) to provide a distri specific setup.cfg
+# phony, because the rpm/ directory would otherwise satisfy the target
+.PHONY: rpm
 rpm:
 	$(PYTHON) setup.py bdist_rpm --python /usr/bin/$(PYTHON)
 

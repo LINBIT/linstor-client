@@ -23,6 +23,7 @@ import glob
 import sys
 
 from setuptools import setup, Command
+from setuptools.command.install_scripts import install_scripts
 
 
 def get_version():
@@ -133,6 +134,20 @@ class BuildManCommand(Command):
                 f.write(manpage.encode())
 
 
+class InstallScriptsCommand(install_scripts):
+    """
+    Install scripts/linstor only, without a generated wrapper for the console_scripts entry point.
+
+    The wrapper that "setup.py install" generates looks up the entry point in the package metadata and
+    fails if it finds a stale egg-info directory first. Wheels still carry the entry point, so pip
+    creates its own launcher (linstor.exe on Windows).
+    """
+
+    def initialize_options(self):
+        install_scripts.initialize_options(self)
+        self.no_ep = True
+
+
 def gen_data_files():
     data_files = []
     for manpage in glob.glob(os.path.join("man-pages", "*.8.gz")):
@@ -167,6 +182,7 @@ setup(
     data_files=gen_data_files(),
     cmdclass={
         "build_man": BuildManCommand,
+        "install_scripts": InstallScriptsCommand,
     },
     test_suite="tests.test_without_controller"
 )

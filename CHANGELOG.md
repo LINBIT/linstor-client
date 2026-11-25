@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- RPM: "linstor" no longer fails with StopIteration after a package upgrade
+
 ## [1.30.0] - 2026-11-16
 
 ### Added
