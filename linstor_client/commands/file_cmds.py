@@ -185,19 +185,19 @@ class FileCommands(Commands):
         else:
             input_str = sys.stdin.read().encode()
         replies = self._linstor.file_modify(args.file_name, input_str)
-        self.handle_replies(args, replies)
+        return self.handle_replies(args, replies)
 
     def delete(self, args):
         replies = self._linstor.file_delete(args.file_name)
-        self.handle_replies(args, replies)
+        return self.handle_replies(args, replies)
 
     def deploy(self, args):
         replies = self._linstor.file_deploy(args.file_name, args.resource_name)
-        self.handle_replies(args, replies)
+        return self.handle_replies(args, replies)
 
     def undeploy(self, args):
         replies = self._linstor.file_undeploy(args.file_name, args.resource_name)
-        self.handle_replies(args, replies)
+        return self.handle_replies(args, replies)
 
     def show_table(self, args, lstmsg):
         tbl = linstor_client.Table(utf8=not args.no_utf8, colors=not args.no_color,

@@ -122,7 +122,7 @@ class KeyValueStoreCommands(Commands):
             property_dict=mod_prop_dict['pairs'],
             delete_props=mod_prop_dict['delete']
         )
-        self.handle_replies(args, replies)
+        return self.handle_replies(args, replies)
 
     @staticmethod
     def table_list(args, lstmsg):

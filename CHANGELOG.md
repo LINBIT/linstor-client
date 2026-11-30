@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - RPM: "linstor" no longer fails with StopIteration after a package upgrade
+- "file modify", "file delete", "file deploy", "file undeploy" and "key-value-store modify" now exit with a non-zero
+  exit code if the controller answers with an error. Until now they exited with 0 after printing the error
 
 ## [1.30.0] - 2026-11-16
 
