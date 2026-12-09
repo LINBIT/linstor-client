@@ -458,7 +458,9 @@ class SnapshotCommands(Commands):
         p_show = cbt_subp.add_parser(
             Commands.Subcommands.Show.LONG,
             aliases=[Commands.Subcommands.Show.SHORT],
-            description='Shows the CBT session of a snapshot.')
+            description='Shows the CBT session of a snapshot. Expires is when the controller finishes the '
+                        'session on its own if it stays idle until then (property Cbt/SessionIdleTimeout): no '
+                        'extents request, none of its devices open. Showing the session does not postpone it.')
         add_snapshot_args(p_show)
         add_table_args(p_show)
         p_show.set_defaults(func=self.cbt_session_show)
@@ -509,6 +511,11 @@ class SnapshotCommands(Commands):
         tbl.add_column("Volume")
         tbl.add_column("Device")
         tbl.add_column("Size")
+        tbl.add_column("Started")
+        tbl.add_column("Expires")
+        # an older python-linstor or linstor-server knows no session times
+        started_at = getattr(session, "started_at", None)
+        expires_at = getattr(session, "expires_at", None)
         for vlm in session.volumes:
             tbl.add_row([
                 session.resource_name,
@@ -516,7 +523,9 @@ class SnapshotCommands(Commands):
                 session.cbt_id,
                 str(vlm.volume_number),
                 vlm.device_path,
-                SizeCalc.approximate_size_string(vlm.volume_size // 1024)
+                SizeCalc.approximate_size_string(vlm.volume_size // 1024),
+                started_at.strftime("%Y-%m-%d %H:%M:%S") if started_at else "",
+                expires_at.strftime("%Y-%m-%d %H:%M:%S") if expires_at else ""
             ])
         tbl.show()
 
