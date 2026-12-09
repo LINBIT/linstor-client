@@ -409,10 +409,14 @@ class ResourceDefinitionCommands(Commands):
         :return: table cell value (+ color)
         """
         state = tbl.color_cell("ok", Color.DARKGREEN)
-        if FLAG_DELETE in rsc_dfn.flags or FLAG_FAILED in rsc_dfn.flags:
+        if FLAG_DELETE in rsc_dfn.flags:
             state = tbl.color_cell(FLAG_DELETE, Color.RED)
-        elif FLAG_CLONING in rsc_dfn.flags or FLAG_RESTORE_TARGET in rsc_dfn.flags:
+        elif FLAG_FAILED in rsc_dfn.flags:
+            state = tbl.color_cell(FLAG_FAILED, Color.RED)
+        elif FLAG_CLONING in rsc_dfn.flags:
             state = tbl.color_cell(FLAG_CLONING, Color.YELLOW)
+        elif FLAG_RESTORE_TARGET in rsc_dfn.flags:
+            state = tbl.color_cell("RESTORING", Color.YELLOW)
         return state
 
     @classmethod

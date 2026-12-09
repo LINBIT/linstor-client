@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- resource-definition list: the state shows `RESTORING` for the target of a backup restore (was `CLONING`)
+  and `FAILED` for a failed resource definition (was `DELETE`)
+
 ### Fixed
 
 - RPM: "linstor" no longer fails with StopIteration after a package upgrade
