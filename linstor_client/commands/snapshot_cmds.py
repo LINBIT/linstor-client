@@ -443,12 +443,15 @@ class SnapshotCommands(Commands):
         p_start = cbt_subp.add_parser(
             SnapshotCommands.CbtStart.LONG,
             description='Starts a CBT session: restores the snapshot into a temporary resource that is readable '
-                        '(read-only) on the given node. Finish the session after the backup.')
+                        '(read-only) on the given node. Without a node, LINSTOR picks a node holding the snapshot. '
+                        'Finish the session after the backup.')
         add_snapshot_args(p_start)
         p_start.add_argument(
             'node_name',
             type=str,
-            help="Node where the snapshot's data has to be readable").completer = self.node_completer
+            nargs='?',
+            help="Node where the snapshot's data has to be readable. "
+                 "Default: a node holding the snapshot, picked by LINSTOR").completer = self.node_completer
         add_table_args(p_start)
         p_start.set_defaults(func=self.cbt_session_start)
 
