@@ -1,3 +1,18 @@
+linstor-client (1.30.1-1) experimental; urgency=medium
+
+  [ Philipp Reisner ]
+  * Install the plain linstor script, and let the RPM own its directories
+
+  [ Gabor Hernadi ]
+  * file, key-value-store: return the exit code of failed commands
+
+  [ Rene Peinthor ]
+  * rsc-dfn list: show RESTORING and FAILED states
+  * snapshot cbt-session start: make the node optional
+  * snapshot cbt-session: show when a session was started and expires
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Tue, 15 Dec 2026 09:39:38 +0000
+
 linstor-client (1.30.0-1) experimental; urgency=medium
 
   [ Liang Li ]

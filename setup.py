@@ -174,7 +174,7 @@ setup(
         "linstor_client.commands.utils",
     ],
     install_requires=[
-        "python-linstor>=1.30.0",
+        "python-linstor>=1.30.1",
         "argcomplete>=1.8.1",
     ],
     py_modules=["linstor_client_main"],

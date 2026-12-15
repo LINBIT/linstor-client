@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.30.1] - 2026-12-15
+
 ### Changed
 
 - resource-definition list: the state shows `RESTORING` for the target of a backup restore (was `CLONING`)
