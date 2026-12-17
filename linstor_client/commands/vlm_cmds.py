@@ -261,6 +261,40 @@ class VolumeCommands(Commands):
             cell = tbl.color_cell("\n".join(cell_entry), cell_color)
         return cell
 
+    @staticmethod
+    def _is_thin(vlm):
+        """
+        :param linstor.responses.Volume vlm: volume to check
+        :return: True if the volume is thinly provisioned, False if it is not or if its provider kind is unknown
+        :rtype: bool
+        """
+        try:
+            return vlm.storage_pool_driver_name.endswith("_THIN")
+        except (AttributeError, KeyError):
+            return False
+
+    @classmethod
+    def allocated_cell(cls, vlm):
+        """
+        Allocated size of a volume. For a thin volume it is followed by its share of the volume definition size,
+        if the controller (linstor-server 1.36.0 or newer) and python-linstor know that size. A thick volume always
+        allocates its whole size, so the share would say nothing.
+
+        :param linstor.responses.Volume vlm: volume to show
+        :return: content of the "Allocated" cell
+        :rtype: str
+        """
+        allocated = vlm.allocated_size
+        if not allocated:
+            return ""
+
+        cell = SizeCalc.approximate_size_string(allocated)
+        definition_size = getattr(vlm, "definition_size", None)
+        if allocated > 0 and definition_size and cls._is_thin(vlm):
+            percent = allocated * 100.0 / definition_size
+            cell += " (<1%)" if percent < 1 else " ({p}%)".format(p=int(percent + 0.5))
+        return cell
+
     @classmethod
     def show_volumes(cls, args, lstmsg):
         """
@@ -340,7 +374,7 @@ class VolumeCommands(Commands):
                     str(vlm.number),
                     str(vlm_drbd_data.drbd_volume_definition.minor) if vlm_drbd_data else "",
                     vlm.device_path,
-                    SizeCalc.approximate_size_string(vlm.allocated_size) if vlm.allocated_size else "",
+                    cls.allocated_cell(vlm),
                     rsc_usage,
                     state,
                 ]

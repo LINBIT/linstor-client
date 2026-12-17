@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- volume list: `Allocated` of thin volumes also shows the share of the volume definition size,
+  e.g. `1.23 GiB (12%)` (linstor-server 1.36.0 or newer)
+
 ## [1.30.1] - 2026-12-15
 
 ### Changed
