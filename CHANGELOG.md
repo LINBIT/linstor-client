@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.30.2] - 2026-12-22
+
 ### Changed
 
 - volume list: `Allocated` of thin volumes also shows the share of the volume definition size,
